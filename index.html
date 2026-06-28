@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WM Kids | ملابس أطفال لكل الأعمار</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B6B',
+                        secondary: '#4ECDC4',
+                        accent1: '#FFE66D',
+                        accent2: '#A8D8EA',
+                        lightbg: '#F7F9F9',
+                        textMain: '#2D3436',
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        playful: ['Fredoka One', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-secondary selection:text-white">
+
+    <!-- Announcement Bar -->
+    <div id="announcement-bar" class="bg-primary text-white text-center py-2 font-bold text-sm">
+        <span data-i18n="announcement">🎉 تشكيلة الصيف الجديدة وصلت! شحن مجاني للطلبات فوق 5000 دج 🎉</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="w-12 h-12 bg-accent1 rounded-full flex items-center justify-center text-primary text-2xl shadow-sm transform -rotate-12">
+                        <i class="fa-solid fa-child-reaching"></i>
+                    </div>
+                    <span class="text-3xl font-playful text-primary tracking-wide">WM <span class="text-secondary">Kids</span></span>
+                </div>
+
+                <!-- Links -->
+                <div class="hidden md:flex gap-8 font-bold text-gray-600">
+                    <a href="#home" class="hover:text-primary transition" data-i18n="nav_home">الرئيسية</a>
+                    <a href="#categories" class="hover:text-secondary transition" data-i18n="nav_categories">الأقسام</a>
+                    <a href="#featured" class="hover:text-primary transition" data-i18n="nav_new">جديدنا</a>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-4">
+                    <!-- Language Switcher -->
+                    <div class="flex gap-1 bg-gray-100 p-1 rounded-full">
+                        <button id="lang-ar" onclick="setLanguage('ar')" class="w-8 h-8 flex items-center justify-center text-[10px] font-bold rounded-full transition">AR</button>
+                        <button id="lang-fr" onclick="setLanguage('fr')" class="w-8 h-8 flex items-center justify-center text-[10px] font-bold rounded-full transition">FR</button>
+                        <button id="lang-en" onclick="setLanguage('en')" class="w-8 h-8 flex items-center justify-center text-[10px] font-bold rounded-full transition">EN</button>
+                    </div>
+
+                    <!-- Cart Button -->
+                    <button id="cart-btn" class="relative text-textMain hover:text-primary transition">
+                        <i class="fa-solid fa-cart-shopping text-2xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-primary text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                    </button>
+
+                    <a href="https://wa.me/213792393008" target="_blank" class="hidden sm:flex bg-secondary text-white px-5 py-2 rounded-full font-bold hover:bg-teal-400 transition hover-bounce items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> <span data-i18n="contact_us">تواصل معنا</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-12 pb-24 overflow-hidden cloud-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center gap-12">
+            <div class="lg:w-1/2 text-center lg:text-start mt-10 lg:mt-0">
+                <div class="inline-block bg-white text-secondary font-bold px-4 py-1 rounded-full mb-4 shadow-sm border border-secondary/20">
+                    <i class="fa-solid fa-star text-accent1"></i> <span data-i18n="hero_badge">أزياء تليق بأميرك وأميرتك</span>
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-playful text-textMain mb-6 leading-tight">
+                    <span data-i18n="hero_title_1">أناقة طفلك</span> <br>
+                    <span data-i18n="hero_title_2">تبدأ من</span> <span class="text-primary">WM Kids</span>
+                </h1>
+                <p class="text-gray-600 text-lg mb-8 max-w-md mx-auto lg:mx-0 font-medium leading-relaxed" data-i18n="hero_desc">
+                    منذ الولادة وحتى سن المراهقة، نوفر أحدث صيحات الموضة المريحة والعملية للأولاد والبنات. اكتشف تشكيلتنا الواسعة الآن!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#categories" class="bg-primary text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-red-500 transition shadow-lg hover-bounce" data-i18n="shop_now">
+                        تسوق الآن
+                    </a>
+                </div>
+            </div>
+            <div class="lg:w-1/2 relative flex justify-center">
+                <div class="absolute inset-0 bg-accent2 blob-shape transform scale-110 -z-10 opacity-50"></div>
+                <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=2070&auto=format&fit=crop" alt="Kids" class="rounded-3xl shadow-xl w-full max-w-md object-cover h-[400px] border-4 border-white transform rotate-2 hover:rotate-0 transition duration-500">
+                <div class="absolute -top-4 -right-4 bg-accent1 w-16 h-16 rounded-full flex items-center justify-center text-2xl shadow-md animate-bounce">🎈</div>
+                <div class="absolute -bottom-4 -left-4 bg-secondary w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl shadow-md animate-bounce" style="animation-delay: 0.5s;">🧸</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-playful text-textMain mb-4" data-i18n="cat_title">تسوق حسب العمر</h2>
+                <p class="text-gray-500 font-medium" data-i18n="cat_subtitle">كل مرحلة عمرية لها جمالها الخاص، اختر القسم المناسب لطفلك.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Baby -->
+                <div class="bg-lightbg rounded-3xl p-6 text-center border-2 border-transparent hover:border-accent2 transition hover-bounce group cursor-pointer">
+                    <div class="w-24 h-24 mx-auto bg-white rounded-full flex items-center justify-center shadow-sm mb-4 group-hover:bg-accent2 transition">
+                        <i class="fa-solid fa-baby text-4xl text-gray-400 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" data-i18n="cat_baby">الرضع المواليد</h3>
+                    <p class="text-primary font-bold bg-primary/10 py-1 rounded-full text-sm">0 - 24 شهر</p>
+                </div>
+                <!-- Toddler -->
+                <div class="bg-lightbg rounded-3xl p-6 text-center border-2 border-transparent hover:border-secondary transition hover-bounce group cursor-pointer">
+                    <div class="w-24 h-24 mx-auto bg-white rounded-full flex items-center justify-center shadow-sm mb-4 group-hover:bg-secondary transition">
+                        <i class="fa-solid fa-child text-4xl text-gray-400 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" data-i18n="cat_toddler">الأطفال الصغار</h3>
+                    <p class="text-secondary font-bold bg-secondary/10 py-1 rounded-full text-sm">2 - 6 سنوات</p>
+                </div>
+                <!-- Boys -->
+                <div class="bg-lightbg rounded-3xl p-6 text-center border-2 border-transparent hover:border-blue-400 transition hover-bounce group cursor-pointer">
+                    <div class="w-24 h-24 mx-auto bg-white rounded-full flex items-center justify-center shadow-sm mb-4 group-hover:bg-blue-400 transition">
+                        <i class="fa-solid fa-person-snowboarding text-4xl text-gray-400 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" data-i18n="cat_boys">أولاد</h3>
+                    <p class="text-blue-500 font-bold bg-blue-100 py-1 rounded-full text-sm">8 - 16 سنة</p>
+                </div>
+                <!-- Girls -->
+                <div class="bg-lightbg rounded-3xl p-6 text-center border-2 border-transparent hover:border-pink-400 transition hover-bounce group cursor-pointer">
+                    <div class="w-24 h-24 mx-auto bg-white rounded-full flex items-center justify-center shadow-sm mb-4 group-hover:bg-pink-400 transition">
+                        <i class="fa-solid fa-person-dress text-4xl text-gray-400 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2" data-i18n="cat_girls">بنات</h3>
+                    <p class="text-pink-500 font-bold bg-pink-100 py-1 rounded-full text-sm">8 - 16 سنة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="featured" class="py-20 bg-lightbg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl font-playful text-textMain mb-2" data-i18n="new_title">وصل حديثاً</h2>
+                    <p class="text-gray-500 font-medium" data-i18n="new_subtitle">أجمل القطع لتتألق بها صغيرتك ويتميز بها بطلك.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="product-grid">
+                <!-- Products will be injected by JS or listed here for now -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 pt-16 pb-8 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-8 text-center md:text-start">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-accent1 rounded-full flex items-center justify-center text-primary text-xl">
+                        <i class="fa-solid fa-child-reaching"></i>
+                    </div>
+                    <span class="text-2xl font-playful text-primary tracking-wide">WM <span class="text-secondary">Kids</span></span>
+                </div>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-primary transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-primary transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-primary transition"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="text-center text-gray-400 font-medium text-sm pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between">
+                <p>&copy; 2024 WM Kids. <span data-i18n="footer_rights">جميع الحقوق محفوظة.</span></p>
+                <p class="mt-2 md:mt-0"><span data-i18n="footer_dev">تصميم وتطوير</span> <span class="text-secondary font-bold">عمر الفاروق</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="modal items-center justify-end">
+        <div class="cart-sidebar bg-white w-full max-w-md h-full shadow-2xl flex flex-col">
+            <div class="p-6 border-b flex justify-between items-center">
+                <h2 class="text-2xl font-bold text-textMain" data-i18n="cart_title">عربة التسوق</h2>
+                <button id="close-cart" class="text-gray-400 hover:text-primary"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Cart items here -->
+            </div>
+            <div class="p-6 border-t bg-gray-50">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-lg font-bold" data-i18n="cart_total">الإجمالي:</span>
+                    <span id="cart-total-price" class="text-2xl font-bold text-primary">0 دج</span>
+                </div>
+                <button id="checkout-btn" class="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg hover:bg-red-500 transition shadow-lg" data-i18n="cart_checkout">إتمام الطلب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Form Modal -->
+    <div id="checkout-modal" class="modal items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl p-8 shadow-2xl relative">
+            <button id="close-checkout" class="absolute top-4 right-4 text-gray-400 hover:text-primary"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 class="text-3xl font-playful text-textMain mb-6 text-center" data-i18n="checkout_title">معلومات الزبون</h2>
+            <form id="order-form" class="space-y-4">
+                <div>
+                    <label for="name-input" class="block text-sm font-bold text-gray-700 mb-1" data-i18n="form_name">الاسم الكامل</label>
+                    <input type="text" id="name-input" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-secondary outline-none transition">
+                </div>
+                <div>
+                    <label for="phone-input" class="block text-sm font-bold text-gray-700 mb-1" data-i18n="form_phone">رقم الهاتف</label>
+                    <input type="tel" id="phone-input" name="phone" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-secondary outline-none transition">
+                </div>
+                <div>
+                    <label for="address-input" class="block text-sm font-bold text-gray-700 mb-1" data-i18n="form_address">العنوان الكامل</label>
+                    <textarea id="address-input" name="address" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-secondary outline-none transition h-24"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-secondary text-white py-4 rounded-xl font-bold text-lg hover:bg-teal-400 transition shadow-lg mt-4" data-i18n="form_submit">تأكيد الطلب عبر واتساب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
